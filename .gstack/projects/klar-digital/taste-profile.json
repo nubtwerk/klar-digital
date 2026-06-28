@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "klar-digital",
+  "dimensions": {
+    "fonts": {
+      "approved": [
+        {
+          "value": "Inter",
+          "confidence": 0.9,
+          "approvedCount": 3,
+          "note": "Client brand requirement — Scandinavian clarity"
+        }
+      ],
+      "rejected": [
+        {
+          "value": "Geist",
+          "confidence": 0.7,
+          "note": "Generic dev-tool aesthetic"
+        }
+      ]
+    },
+    "colors": {
+      "approved": [
+        {
+          "value": "deep-navy-hero",
+          "confidence": 0.95,
+          "approvedCount": 4
+        },
+        {
+          "value": "single-blue-accent",
+          "confidence": 0.9,
+          "approvedCount": 3
+        }
+      ],
+      "rejected": [
+        {
+          "value": "full-width-blue-stats-bar",
+          "confidence": 0.85,
+          "note": "Template SaaS pattern"
+        },
+        {
+          "value": "purple-gradients",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "layouts": {
+      "approved": [
+        {
+          "value": "left-aligned-editorial",
+          "confidence": 0.92,
+          "approvedCount": 4
+        },
+        {
+          "value": "asymmetric-split-hero",
+          "confidence": 0.88,
+          "approvedCount": 3
+        },
+        {
+          "value": "border-separated-rows",
+          "confidence": 0.85,
+          "approvedCount": 2
+        }
+      ],
+      "rejected": [
+        {
+          "value": "3-column-icon-card-grid",
+          "confidence": 0.95,
+          "note": "Primary AI slop signal"
+        },
+        {
+          "value": "centered-everything",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "aesthetics": {
+      "approved": [
+        {
+          "value": "scandinavian-minimal",
+          "confidence": 0.93,
+          "approvedCount": 4
+        },
+        {
+          "value": "typography-first",
+          "confidence": 0.9,
+          "approvedCount": 3
+        }
+      ],
+      "rejected": [
+        {
+          "value": "decorative-floating-badges",
+          "confidence": 0.88
+        },
+        {
+          "value": "icon-circles",
+          "confidence": 0.95
+        }
+      ]
+    }
+  },
+  "sessions": []
+}

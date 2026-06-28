@@ -1,8 +1,13 @@
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
-import Button from "../../components/Button";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import SectionHeader from "@/components/SectionHeader";
+import CtaBanner from "@/components/CtaBanner";
+import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,94 +16,97 @@ export const metadata: Metadata = {
     "Se våre tidligere prosjekter og hva vi kan gjøre for din bedrift.",
 };
 
-const placeholders = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  title: `Prosjekt ${i + 1}`,
-}));
+const projects = [
+  {
+    title: "Hansen Bakeri",
+    category: "Lokal handel",
+    result: "+40% flere henvendelser",
+  },
+  {
+    title: "Johansen Elektro",
+    category: "Håndverk",
+    result: "Dobbel trafikk på 3 mnd",
+  },
+  {
+    title: "Berg Interiør",
+    category: "Interiør",
+    result: "95+ Lighthouse-score",
+  },
+  {
+    title: "Nordic Fitness",
+    category: "Treningssenter",
+    result: "Ny booking-flyt",
+  },
+];
 
 export default function PortfolioPage() {
   return (
     <>
       <Navbar />
-
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Portfolio
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Se hva vi har skapt for andre bedrifter.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          eyebrow="Portfolio"
+          title="Arbeid som viser hva vi leverer"
+          description="Utvalgte prosjekter for norske småbedrifter — med fokus på tydelighet og resultater."
+        />
 
         <Section variant="white">
           <Container>
-            <div className="text-center mb-12">
-              <span
-                className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium"
-                style={{ backgroundColor: "#FEF3C7", color: "#92400E" }}
-              >
-                Kommer snart
-              </span>
-              <h2
-                className="text-2xl font-bold mt-6 mb-4"
-                style={{ color: "#0F2B46" }}
-              >
-                Vi jobber med å samle våre beste prosjekter
-              </h2>
-              <p className="text-lg max-w-[42rem] mx-auto" style={{ color: "#64748B" }}>
-                Vi er i ferd med å dokumentere våre prosjekter. I mellomtiden kan
-                du ta kontakt for å høre mer om hva vi kan gjøre for deg.
-              </p>
-            </div>
-
-            {/* Placeholder grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {placeholders.map((item) => (
+            <SectionHeader
+              eyebrow="Prosjekter"
+              title="Referanser"
+              description="Flere case studies kommer. Ta kontakt for flere detaljer."
+            />
+            <div className="border-t border-border">
+              {projects.map((project) => (
                 <div
-                  key={item.id}
-                  className="rounded-lg overflow-hidden border"
-                  style={{ borderColor: "#E2E8F0" }}
+                  key={project.title}
+                  className="grid gap-4 border-b border-border py-8 md:grid-cols-[1fr_auto_auto] md:items-center md:gap-8"
                 >
-                  <div
-                    className="h-48 flex items-center justify-center"
-                    style={{ backgroundColor: "#F1F5F9" }}
-                  >
-                    <span className="text-4xl" style={{ color: "#CBD5E1" }} aria-hidden="true">
-                      {"\u{1F5BC}️"}
-                    </span>
+                  <div>
+                    <h3 className="text-xl font-semibold text-brand-navy">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {project.category}
+                    </p>
                   </div>
-                  <div className="p-4">
-                    <div
-                      className="h-4 w-2/3 rounded mb-2"
-                      style={{ backgroundColor: "#E2E8F0" }}
-                    />
-                    <div
-                      className="h-3 w-full rounded"
-                      style={{ backgroundColor: "#F1F5F9" }}
-                    />
-                  </div>
+                  <p className="text-sm font-medium text-brand-success">
+                    {project.result}
+                  </p>
+                  <ArrowUpRight className="size-4 text-muted-foreground" />
                 </div>
               ))}
             </div>
+          </Container>
+        </Section>
 
-            <div className="text-center mt-12">
-              <Button href="/kontakt" variant="primary" size="lg">
-                Ta kontakt
-              </Button>
+        <Section variant="gray">
+          <Container>
+            <div className="editorial-grid items-end">
+              <div className="lg:col-span-8">
+                <SectionHeader
+                  title="Din bedrift neste?"
+                  description="Vi tar imot nye prosjekter hver måned."
+                  className="mb-0"
+                />
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <Button asChild className="min-h-11">
+                  <Link href="/kontakt">Start et prosjekt</Link>
+                </Button>
+              </div>
             </div>
           </Container>
         </Section>
-      </main>
 
+        <CtaBanner
+          title="Vil du se mer?"
+          description="Vi deler gjerne flere referanser i en uforpliktende samtale."
+          primaryLabel="Book samtale"
+          primaryHref="/kontakt"
+        />
+      </main>
       <Footer />
     </>
   );

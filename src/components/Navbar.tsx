@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import Button from "./Button";
+import { usePathname } from "next/navigation";
+import { Menu } from "lucide-react";
+import Logo from "./Logo";
 import Container from "./Container";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Hjem", href: "/" },
   { label: "Tjenester", href: "/tjenester" },
   { label: "Om oss", href: "/om-oss" },
   { label: "Portfolio", href: "/portfolio" },
@@ -14,113 +23,89 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border"
-      style={{ borderBottomColor: "#E2E8F0" }}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
       <Container>
         <nav
-          className="flex items-center justify-between h-16"
+          className="flex h-16 items-center justify-between lg:h-[4.5rem]"
           aria-label="Hovednavigasjon"
         >
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-0.5 text-xl focus:outline-none focus:ring-2 focus:ring-accent rounded"
-            style={{ color: "#0F2B46" }}
-          >
-            <span className="font-bold" style={{ color: "#0F2B46" }}>
-              Klar
-            </span>
-            <span className="font-normal" style={{ color: "#2563EB" }}>
-              Digital
-            </span>
-          </Link>
+          <Logo />
 
-          {/* Desktop nav links */}
-          <ul className="hidden lg:flex items-center gap-8 list-none m-0 p-0">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm font-medium transition-colors duration-150 hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent rounded"
-                  style={{ color: "#0F2B46" }}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:block">
-            <Button href="/kontakt" variant="primary" size="sm">
-              Kom i gang
-            </Button>
-          </div>
-
-          {/* Mobile hamburger button */}
-          <button
-            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-md hover:bg-surface focus:outline-none focus:ring-2 focus:ring-accent transition-colors"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Lukk meny" : "Åpne meny"}
-            style={{ color: "#0F2B46" }}
-          >
-            <span
-              className={`block w-5 h-0.5 bg-current transition-transform duration-200 ${
-                mobileOpen ? "translate-y-1.5 rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block w-5 h-0.5 bg-current my-1 transition-opacity duration-200 ${
-                mobileOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-5 h-0.5 bg-current transition-transform duration-200 ${
-                mobileOpen ? "-translate-y-1.5 -rotate-45" : ""
-              }`}
-            />
-          </button>
-        </nav>
-
-        {/* Mobile menu */}
-        {mobileOpen && (
-          <div
-            className="lg:hidden border-t py-4"
-            style={{ borderTopColor: "#E2E8F0" }}
-          >
-            <ul className="flex flex-col gap-1 list-none m-0 p-0">
-              {navLinks.map((link) => (
+          <ul className="hidden items-center gap-8 lg:flex">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block px-3 py-2 text-sm font-medium rounded-md hover:bg-surface transition-colors"
-                    style={{ color: "#0F2B46" }}
-                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "text-sm font-medium transition-colors",
+                      active
+                        ? "text-brand-navy"
+                        : "text-muted-foreground hover:text-brand-navy"
+                    )}
+                    aria-current={active ? "page" : undefined}
                   >
                     {link.label}
                   </Link>
                 </li>
-              ))}
-            </ul>
-            <div className="mt-4 px-3">
-              <Button
-                href="/kontakt"
-                variant="primary"
-                size="sm"
-                className="w-full"
-                onClick={() => setMobileOpen(false)}
-              >
-                Kom i gang
-              </Button>
-            </div>
+              );
+            })}
+          </ul>
+
+          <div className="hidden lg:block">
+            <Button asChild className="min-h-11 px-6">
+              <Link href="/kontakt">Book samtale</Link>
+            </Button>
           </div>
-        )}
+
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Åpne meny"
+              >
+                <Menu className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full max-w-sm">
+              <SheetHeader>
+                <SheetTitle className="text-left">
+                  <Logo />
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="mt-8 flex flex-col gap-1">
+                {navLinks.map((link) => {
+                  const active = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "rounded-md px-3 py-3 text-base font-medium",
+                        active
+                          ? "bg-muted text-brand-navy"
+                          : "text-foreground hover:bg-muted"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="mt-8">
+                <Button asChild className="min-h-11 w-full">
+                  <Link href="/kontakt">Book samtale</Link>
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </nav>
       </Container>
     </header>
   );

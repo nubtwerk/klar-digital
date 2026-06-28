@@ -1,8 +1,16 @@
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
-import ContactForm from "../../components/ContactForm";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import SectionHeader from "@/components/SectionHeader";
+import ContactForm from "@/components/ContactForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,151 +19,87 @@ export const metadata: Metadata = {
     "Ta kontakt med Klar Digital for en gratis konsultasjon. Vi svarer innen 24 timer.",
 };
 
+const contactItems = [
+  {
+    icon: Mail,
+    label: "E-post",
+    value: "post@klardigital.no",
+    href: "mailto:post@klardigital.no",
+  },
+  {
+    icon: Phone,
+    label: "Telefon",
+    value: "+47 000 00 000",
+    href: "tel:+4700000000",
+  },
+  {
+    icon: MapPin,
+    label: "Sted",
+    value: "Oslo, Norge",
+  },
+  {
+    icon: Clock,
+    label: "Responstid",
+    value: "Mandag–fredag, svar innen 24t",
+  },
+];
+
 export default function KontaktPage() {
   return (
     <>
       <Navbar />
-
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Kontakt oss
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Vi hører gjerne fra deg. Send oss en melding, så tar vi kontakt
-                innen 24 timer.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          eyebrow="Kontakt"
+          title="Fortell oss hva du trenger"
+          description="Vi svarer innen én virkedag med anbefalt pakke og tidsplan."
+        />
 
         <Section variant="white">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* Contact form */}
-              <div>
-                <h2
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: "#0F2B46" }}
-                >
-                  Send oss en melding
-                </h2>
-                <ContactForm />
+            <div className="editorial-grid">
+              <div className="lg:col-span-5">
+                <SectionHeader
+                  title="Direkte kontakt"
+                  className="mb-8"
+                />
+                <ul className="space-y-6">
+                  {contactItems.map((item) => (
+                    <li key={item.label} className="flex gap-4">
+                      <item.icon className="mt-0.5 size-5 shrink-0 text-primary" />
+                      <div>
+                        <p className="text-sm font-semibold text-brand-navy">
+                          {item.label}
+                        </p>
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            className="text-sm text-muted-foreground hover:text-primary hover:underline"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm text-muted-foreground">
+                            {item.value}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              {/* Contact info + map placeholder */}
-              <div>
-                <h2
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: "#0F2B46" }}
-                >
-                  Kontaktinformasjon
-                </h2>
-
-                <div className="space-y-6">
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4E7}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        E-post
-                      </h3>
-                      <a
-                        href="mailto:post@klardigital.no"
-                        className="text-sm underline"
-                        style={{ color: "#2563EB" }}
-                      >
-                        post@klardigital.no
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4DE}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Telefon
-                      </h3>
-                      <a
-                        href="tel:+4700000000"
-                        className="text-sm underline"
-                        style={{ color: "#2563EB" }}
-                      >
-                        +47 000 00 000
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4CD}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Adresse
-                      </h3>
-                      <p className="text-sm" style={{ color: "#64748B" }}>
-                        Oslo, Norge
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F553}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Åpningstider
-                      </h3>
-                      <p className="text-sm" style={{ color: "#64748B" }}>
-                        Mandag–Fredag: 09:00–17:00
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Map placeholder */}
-                <div
-                  className="mt-8 rounded-lg overflow-hidden border"
-                  style={{ borderColor: "#E2E8F0" }}
-                >
-                  <div
-                    className="h-64 flex items-center justify-center"
-                    style={{ backgroundColor: "#F1F5F9" }}
-                  >
-                    <p className="text-sm" style={{ color: "#64748B" }}>
-                      Kart kommer snart
-                    </p>
-                  </div>
-                </div>
+              <div className="lg:col-span-7">
+                <SectionHeader
+                  title="Send en melding"
+                  description="Fortell kort om bedriften og hva du ønsker å oppnå."
+                  className="mb-6"
+                />
+                <ContactForm />
               </div>
             </div>
           </Container>
         </Section>
       </main>
-
       <Footer />
     </>
   );
