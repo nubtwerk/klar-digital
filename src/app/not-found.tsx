@@ -1,14 +1,21 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
 export default function NotFound() {
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "100vh", padding: "2rem" }}>
-      <h2 style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>404</h2>
-      <p style={{ color: "#64748B", marginBottom: "1.5rem" }}>Siden ble ikke funnet</p>
-      <a
-        href="/"
-        style={{ padding: "0.75rem 1.5rem", backgroundColor: "#2563EB", color: "#fff", borderRadius: "0.5rem", textDecoration: "none", fontSize: "1rem", fontWeight: 600 }}
-      >
-        Gå til forsiden
-      </a>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center">
+      <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+        404
+      </p>
+      <h1 className="mt-2 text-3xl font-bold text-brand-navy">
+        Siden ble ikke funnet
+      </h1>
+      <p className="mt-3 max-w-md text-muted-foreground">
+        Siden du leter etter finnes ikke, eller har blitt flyttet.
+      </p>
+      <Button asChild size="lg" className="mt-8 min-h-11">
+        <Link href="/">Gå til forsiden</Link>
+      </Button>
     </div>
   );
 }

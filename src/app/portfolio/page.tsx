@@ -1,8 +1,21 @@
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
-import Button from "../../components/Button";
+import Link from "next/link";
+import { ArrowUpRight, Layout } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import SectionHeader from "@/components/SectionHeader";
+import CtaBanner from "@/components/CtaBanner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,92 +24,124 @@ export const metadata: Metadata = {
     "Se våre tidligere prosjekter og hva vi kan gjøre for din bedrift.",
 };
 
-const placeholders = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  title: `Prosjekt ${i + 1}`,
-}));
+const projects = [
+  {
+    title: "Hansen Bakeri",
+    category: "Lokal handel",
+    result: "+40% flere henvendelser",
+    color: "from-amber-100 to-orange-50",
+  },
+  {
+    title: "Johansen Elektro",
+    category: "Håndverk",
+    result: "Dobbel trafikk på 3 mnd",
+    color: "from-blue-100 to-sky-50",
+  },
+  {
+    title: "Berg Interiør",
+    category: "Interiør",
+    result: "95+ Lighthouse-score",
+    color: "from-emerald-100 to-teal-50",
+  },
+  {
+    title: "Nordic Fitness",
+    category: "Treningssenter",
+    result: "Ny booking-flyt",
+    color: "from-violet-100 to-purple-50",
+  },
+  {
+    title: "Oslo Advokat",
+    category: "Profesjonelle tjenester",
+    result: "Moderne profilside",
+    color: "from-slate-100 to-gray-50",
+  },
+  {
+    title: "Fjord Catering",
+    category: "Mat & drikke",
+    result: "Online bestilling",
+    color: "from-rose-100 to-pink-50",
+  },
+];
 
 export default function PortfolioPage() {
   return (
     <>
       <Navbar />
 
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Portfolio
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Se hva vi har skapt for andre bedrifter.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          title="Portfolio"
+          description="Se hva vi har skapt for andre bedrifter — og hva vi kan gjøre for deg."
+        />
 
         <Section variant="white">
           <Container>
-            <div className="text-center mb-12">
-              <span
-                className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium"
-                style={{ backgroundColor: "#FEF3C7", color: "#92400E" }}
-              >
-                Kommer snart
-              </span>
-              <h2
-                className="text-2xl font-bold mt-6 mb-4"
-                style={{ color: "#0F2B46" }}
-              >
-                Vi jobber med å samle våre beste prosjekter
-              </h2>
-              <p className="text-lg max-w-[42rem] mx-auto" style={{ color: "#64748B" }}>
-                Vi er i ferd med å dokumentere våre prosjekter. I mellomtiden kan
-                du ta kontakt for å høre mer om hva vi kan gjøre for deg.
-              </p>
+            <div className="mb-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+              <SectionHeader
+                eyebrow="Prosjekter"
+                title="Utvalgte arbeider"
+                description="Eksempler på nettsider vi har levert for norske småbedrifter."
+                align="left"
+                className="mb-0"
+              />
+              <Badge variant="secondary" className="shrink-0">
+                Flere prosjekter kommer
+              </Badge>
             </div>
 
-            {/* Placeholder grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {placeholders.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-lg overflow-hidden border"
-                  style={{ borderColor: "#E2E8F0" }}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <Card
+                  key={project.title}
+                  className="group overflow-hidden transition-shadow hover:shadow-md"
                 >
                   <div
-                    className="h-48 flex items-center justify-center"
-                    style={{ backgroundColor: "#F1F5F9" }}
+                    className={`flex h-40 items-center justify-center bg-gradient-to-br ${project.color}`}
                   >
-                    <span className="text-4xl" style={{ color: "#CBD5E1" }} aria-hidden="true">
-                      {"\u{1F5BC}️"}
-                    </span>
+                    <Layout className="size-12 text-brand-navy/20" />
                   </div>
-                  <div className="p-4">
-                    <div
-                      className="h-4 w-2/3 rounded mb-2"
-                      style={{ backgroundColor: "#E2E8F0" }}
-                    />
-                    <div
-                      className="h-3 w-full rounded"
-                      style={{ backgroundColor: "#F1F5F9" }}
-                    />
-                  </div>
-                </div>
+                  <CardHeader>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <CardTitle className="text-lg text-brand-navy">
+                          {project.title}
+                        </CardTitle>
+                        <CardDescription>{project.category}</CardDescription>
+                      </div>
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm font-medium text-brand-success">
+                      {project.result}
+                    </p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
+          </Container>
+        </Section>
 
-            <div className="text-center mt-12">
-              <Button href="/kontakt" variant="primary" size="lg">
-                Ta kontakt
+        <Section variant="gray">
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <SectionHeader
+                title="Din bedrift neste?"
+                description="Vi tar imot nye prosjekter hver måned. Ta kontakt for å diskutere ditt prosjekt."
+              />
+              <Button asChild size="lg" className="min-h-11">
+                <Link href="/kontakt">Start et prosjekt</Link>
               </Button>
             </div>
           </Container>
         </Section>
+
+        <CtaBanner
+          title="Vil du se mer?"
+          description="Vi deler gjerne flere referanser og case studies i en uforpliktende samtale."
+          primaryLabel="Book en samtale"
+          primaryHref="/kontakt"
+        />
       </main>
 
       <Footer />

@@ -1,8 +1,26 @@
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
-import Button from "../../components/Button";
+import Link from "next/link";
+import {
+  Check,
+  Sparkles,
+  Lightbulb,
+  Zap,
+  Target,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import SectionHeader from "@/components/SectionHeader";
+import CtaBanner from "@/components/CtaBanner";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,28 +31,47 @@ export const metadata: Metadata = {
 
 const values = [
   {
+    icon: Sparkles,
     title: "Enkelhet",
     description:
       "Vi fjerner det unødvendige. Hvert element på nettsiden din har en jobb å gjøre.",
-    icon: "✨",
   },
   {
+    icon: Lightbulb,
     title: "Klarhet",
     description:
       "Tydelig kommunikasjon, ren design og ingen sjargong. Vi snakker ditt språk.",
-    icon: "\u{1F4A1}",
   },
   {
+    icon: Zap,
     title: "Hastighet",
     description:
       "Rask levering, raske nettsider og raske beslutninger. Vi verdsetter tiden din.",
-    icon: "⚡",
   },
   {
+    icon: Target,
     title: "Profesjonalitet",
     description:
       "Polert og tilgjengelig. Aldri stivt, aldri sløvt. Alltid pålitelig.",
-    icon: "\u{1F3AF}",
+  },
+];
+
+const reasons = [
+  {
+    title: "Rask levering",
+    desc: "De fleste nettsider er klare på under 7 dager.",
+  },
+  {
+    title: "Faste priser",
+    desc: "Ingen timepriser eller overraskelser. Du vet hva du betaler.",
+  },
+  {
+    title: "Norsk kvalitet",
+    desc: "Designet og utviklet i Norge, for norske bedrifter.",
+  },
+  {
+    title: "Personlig oppfølging",
+    desc: "Du får en fast kontaktperson gjennom hele prosessen.",
   },
 ];
 
@@ -43,39 +80,24 @@ export default function OmOssPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Om Klar Digital
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Vi er et norsk digitalbyrå med én klar misjon: hjelpe lokale
-                bedrifter med å lykkes på nett.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          title="Om Klar Digital"
+          description="Vi er et norsk digitalbyrå med én klar misjon: hjelpe lokale bedrifter med å lykkes på nett."
+        />
 
-        {/* Story */}
         <Section variant="white">
           <Container>
-            <div className="max-w-[48rem] mx-auto">
-              <h2
-                className="text-3xl font-bold mb-6"
-                style={{ color: "#0F2B46" }}
-              >
-                Vår historie
-              </h2>
-              <div className="space-y-4 text-base leading-relaxed" style={{ color: "#64748B" }}>
+            <div className="mx-auto max-w-3xl">
+              <SectionHeader
+                title="Vår historie"
+                align="left"
+                className="mb-8"
+              />
+              <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  Klar Digital ble grunnlagt med en enkel observasjon: altfor mange
-                  lokale bedrifter sliter med å få en profesjonell digital
+                  Klar Digital ble grunnlagt med en enkel observasjon: altfor
+                  mange lokale bedrifter sliter med å få en profesjonell digital
                   tilstedeværelse. Enten er løsningene for dyre, for
                   kompliserte, eller tar for lang tid.
                 </p>
@@ -95,97 +117,48 @@ export default function OmOssPage() {
           </Container>
         </Section>
 
-        {/* Values */}
         <Section variant="gray">
           <Container>
-            <div className="text-center mb-12">
-              <h2
-                className="text-3xl font-bold mb-4"
-                style={{ color: "#0F2B46" }}
-              >
-                Våre verdier
-              </h2>
-              <p className="text-lg max-w-[42rem] mx-auto" style={{ color: "#64748B" }}>
-                Alt vi gjør er forankret i fire kjerneverdier.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <SectionHeader
+              eyebrow="Verdier"
+              title="Våre verdier"
+              description="Alt vi gjør er forankret i fire kjerneverdier."
+            />
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {values.map((v) => (
-                <div
-                  key={v.title}
-                  className="p-6 rounded-lg border text-center"
-                  style={{
-                    backgroundColor: "#ffffff",
-                    borderColor: "#E2E8F0",
-                  }}
-                >
-                  <div className="text-3xl mb-4" aria-hidden="true">
-                    {v.icon}
-                  </div>
-                  <h3
-                    className="text-lg font-semibold mb-2"
-                    style={{ color: "#0F2B46" }}
-                  >
-                    {v.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "#64748B" }}>
-                    {v.description}
-                  </p>
-                </div>
+                <Card key={v.title} className="text-center">
+                  <CardHeader>
+                    <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-accent">
+                      <v.icon className="size-5 text-primary" />
+                    </div>
+                    <CardTitle className="text-lg text-brand-navy">
+                      {v.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="leading-relaxed">
+                      {v.description}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </Container>
         </Section>
 
-        {/* Why Klar Digital */}
         <Section variant="white">
           <Container>
-            <div className="max-w-[48rem] mx-auto">
-              <h2
-                className="text-3xl font-bold mb-6 text-center"
-                style={{ color: "#0F2B46" }}
-              >
-                Hvorfor velge Klar Digital?
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  {
-                    title: "Rask levering",
-                    desc: "De fleste nettsider er klare på under 7 dager.",
-                  },
-                  {
-                    title: "Faste priser",
-                    desc: "Ingen timepriser eller overraskelser. Du vet hva du betaler.",
-                  },
-                  {
-                    title: "Norsk kvalitet",
-                    desc: "Designet og utviklet i Norge, for norske bedrifter.",
-                  },
-                  {
-                    title: "Personlig oppfølging",
-                    desc: "Du får en fast kontaktperson gjennom hele prosessen.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex gap-3 items-start"
-                  >
-                    <span
-                      className="mt-1 flex-shrink-0 text-lg"
-                      style={{ color: "#059669" }}
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </span>
+            <div className="mx-auto max-w-3xl">
+              <SectionHeader title="Hvorfor velge Klar Digital?" />
+              <div className="grid gap-6 sm:grid-cols-2">
+                {reasons.map((item) => (
+                  <div key={item.title} className="flex gap-3">
+                    <Check className="mt-0.5 size-5 shrink-0 text-brand-success" />
                     <div>
-                      <h3
-                        className="text-base font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
+                      <h3 className="font-semibold text-brand-navy">
                         {item.title}
                       </h3>
-                      <p className="text-sm" style={{ color: "#64748B" }}>
+                      <p className="mt-1 text-sm text-muted-foreground">
                         {item.desc}
                       </p>
                     </div>
@@ -196,26 +169,26 @@ export default function OmOssPage() {
           </Container>
         </Section>
 
-        {/* Team placeholder */}
         <Section variant="gray">
           <Container>
-            <div className="text-center max-w-[42rem] mx-auto">
-              <h2
-                className="text-3xl font-bold mb-4"
-                style={{ color: "#0F2B46" }}
-              >
-                Teamet
-              </h2>
-              <p className="text-lg mb-8" style={{ color: "#64748B" }}>
-                Vi er et lite, dedikert team med stor lidenskap for digital
-                verdiskaping. Mer info kommer snart.
-              </p>
-              <Button href="/kontakt" variant="primary" size="md">
-                Bli kjent med oss
+            <div className="mx-auto max-w-2xl text-center">
+              <SectionHeader
+                title="Teamet"
+                description="Vi er et lite, dedikert team med stor lidenskap for digital verdiskaping. Mer info kommer snart."
+              />
+              <Button asChild size="lg" className="min-h-11">
+                <Link href="/kontakt">Bli kjent med oss</Link>
               </Button>
             </div>
           </Container>
         </Section>
+
+        <CtaBanner
+          title="La oss snakke sammen"
+          description="Book en gratis konsultasjon og finn ut hvordan vi kan hjelpe din bedrift."
+          primaryLabel="Ta kontakt"
+          primaryHref="/kontakt"
+        />
       </main>
 
       <Footer />
