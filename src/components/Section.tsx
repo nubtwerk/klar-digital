@@ -1,6 +1,7 @@
 import { type HTMLAttributes, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-type SectionVariant = "white" | "gray";
+type SectionVariant = "white" | "gray" | "navy";
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {
   variant?: SectionVariant;
@@ -11,7 +12,8 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 const variantStyles: Record<SectionVariant, string> = {
   white: "bg-background",
-  gray: "bg-surface",
+  gray: "bg-muted",
+  navy: "bg-brand-navy text-white",
 };
 
 export default function Section({
@@ -24,13 +26,11 @@ export default function Section({
   return (
     <section
       id={id}
-      className={[
-        "w-full py-12 md:py-16",
+      className={cn(
+        "w-full py-16 md:py-20 lg:py-24",
         variantStyles[variant],
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+        className
+      )}
       {...props}
     >
       {children}

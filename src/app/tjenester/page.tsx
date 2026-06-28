@@ -1,8 +1,36 @@
-import Button from "../../components/Button";
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import SectionHeader from "@/components/SectionHeader";
+import CtaBanner from "@/components/CtaBanner";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -78,18 +106,39 @@ const comparisonRows = [
   { feature: "Prioritert support", kickstart: false, vekst: false, komplett: true },
 ];
 
+const faqs = [
+  {
+    q: "Hvor lang tid tar det å få nettsiden ferdig?",
+    a: "De fleste nettsider leveres på 5–14 dager avhengig av pakke. Kickstart tar typisk 5–7 dager, Vekst 7–10 dager, og Komplett 10–14 dager.",
+  },
+  {
+    q: "Hva trenger dere fra meg for å komme i gang?",
+    a: "Vi trenger logo (eller godkjenning til tekstlogo), eventuelle bilder, en kort beskrivelse av bedriften og hvilken pakke du ønsker. Resten tar vi oss av.",
+  },
+  {
+    q: "Kan jeg oppdatere nettsiden selv etterpå?",
+    a: "Ja. Med Komplett-pakken får du CMS for enkel redigering. For Kickstart og Vekst kan vi hjelpe med oppdateringer mot en liten timepris.",
+  },
+  {
+    q: "Er det skjulte kostnader?",
+    a: "Nei. Prisene våre er faste og inkluderer design, utvikling og grunnleggende oppsett. Hosting og domene er separate, men vi hjelper deg å sette det opp.",
+  },
+  {
+    q: "Hva skjer etter lansering?",
+    a: "Du får en opplæring i hvordan nettsiden fungerer, og vi tilbyr vedlikeholdsavtaler for løpende support og oppdateringer.",
+  },
+];
+
 function renderCell(value: boolean | string) {
   if (typeof value === "string") {
-    return (
-      <span className="text-sm font-medium" style={{ color: "#0F2B46" }}>
-        {value}
-      </span>
-    );
+    return <span className="text-sm font-medium">{value}</span>;
   }
   return value ? (
-    <span style={{ color: "#059669" }} aria-label="Inkludert">✓</span>
+    <Check className="mx-auto size-5 text-brand-success" aria-label="Inkludert" />
   ) : (
-    <span style={{ color: "#CBD5E1" }} aria-label="Ikke inkludert">—</span>
+    <span className="text-muted-foreground/40" aria-label="Ikke inkludert">
+      —
+    </span>
   );
 }
 
@@ -98,166 +147,129 @@ export default function TjenesterPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Våre tjenester
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Vi tilbyr tre pakker tilpasset ulike behov og budsjetter. Alle
-                inkluderer personlig oppfølging og norsk kvalitet.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          title="Våre tjenester"
+          description="Vi tilbyr tre pakker tilpasset ulike behov og budsjetter. Alle inkluderer personlig oppfølging og norsk kvalitet."
+        />
 
-        {/* Package cards */}
-        <Section variant="white">
+        <Section variant="white" className="!pt-0">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 -mt-20">
+            <div className="grid gap-8 md:grid-cols-3 lg:-mt-16">
               {packages.map((pkg) => (
-                <div
+                <Card
                   key={pkg.id}
                   id={pkg.id}
-                  className="flex flex-col p-8 rounded-lg border-2 transition-shadow duration-200"
-                  style={{
-                    backgroundColor: "#ffffff",
-                    borderColor: pkg.highlighted ? "#2563EB" : "#E2E8F0",
-                    boxShadow: pkg.highlighted
-                      ? "0 8px 24px rgba(37, 99, 235, 0.15)"
-                      : "0 1px 3px rgba(0,0,0,0.08)",
-                  }}
+                  className={
+                    pkg.highlighted
+                      ? "relative border-2 border-primary shadow-lg shadow-primary/10"
+                      : ""
+                  }
                 >
                   {pkg.highlighted && (
-                    <span
-                      className="inline-block self-start px-3 py-1 rounded-full text-xs font-semibold mb-4"
-                      style={{ backgroundColor: "#EFF6FF", color: "#2563EB" }}
-                    >
-                      Mest populær
-                    </span>
+                    <Badge className="absolute -top-3 left-6">Mest populær</Badge>
                   )}
-                  <h2
-                    className="text-2xl font-bold mb-1"
-                    style={{ color: "#0F2B46" }}
-                  >
-                    {pkg.name}
-                  </h2>
-                  <p
-                    className="text-3xl font-bold mb-4"
-                    style={{ color: "#2563EB" }}
-                  >
-                    {pkg.price}
-                  </p>
-                  <p
-                    className="text-sm leading-relaxed mb-6"
-                    style={{ color: "#64748B" }}
-                  >
-                    {pkg.description}
-                  </p>
-                  <ul className="space-y-3 flex-1 mb-8">
-                    {pkg.features.map((f) => (
-                      <li
-                        key={f}
-                        className="flex items-start gap-2 text-sm"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        <span
-                          className="mt-0.5 flex-shrink-0"
-                          style={{ color: "#059669" }}
-                          aria-hidden="true"
-                        >
-                          ✓
-                        </span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    href="/kontakt"
-                    variant={pkg.highlighted ? "primary" : "secondary"}
-                    size="lg"
-                    className="w-full"
-                  >
-                    Velg {pkg.name}
-                  </Button>
-                </div>
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-bold text-brand-navy">
+                      {pkg.name}
+                    </CardTitle>
+                    <p className="text-3xl font-bold text-primary">{pkg.price}</p>
+                    <CardDescription>{pkg.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {pkg.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm">
+                          <Check className="mt-0.5 size-4 shrink-0 text-brand-success" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                  <CardFooter>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant={pkg.highlighted ? "default" : "outline"}
+                      className="min-h-11 w-full"
+                    >
+                      <Link href="/kontakt">Velg {pkg.name}</Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
               ))}
             </div>
           </Container>
         </Section>
 
-        {/* Comparison table */}
         <Section variant="gray">
           <Container>
-            <h2
-              className="text-3xl font-bold text-center mb-8"
-              style={{ color: "#0F2B46" }}
-            >
-              Detaljert sammenligning
-            </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr style={{ borderBottom: "2px solid #E2E8F0" }}>
-                    <th className="py-3 px-4 text-sm font-semibold" style={{ color: "#0F2B46" }}>
-                      Funksjon
-                    </th>
-                    <th className="py-3 px-4 text-sm font-semibold text-center" style={{ color: "#0F2B46" }}>
-                      Kickstart
-                    </th>
-                    <th className="py-3 px-4 text-sm font-semibold text-center" style={{ color: "#2563EB" }}>
-                      Vekst
-                    </th>
-                    <th className="py-3 px-4 text-sm font-semibold text-center" style={{ color: "#0F2B46" }}>
-                      Komplett
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonRows.map((row) => (
-                    <tr key={row.feature} style={{ borderBottom: "1px solid #E2E8F0" }}>
-                      <td className="py-3 px-4 text-sm" style={{ color: "#0F2B46" }}>
-                        {row.feature}
-                      </td>
-                      <td className="py-3 px-4 text-center text-lg">{renderCell(row.kickstart)}</td>
-                      <td className="py-3 px-4 text-center text-lg">{renderCell(row.vekst)}</td>
-                      <td className="py-3 px-4 text-center text-lg">{renderCell(row.komplett)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <SectionHeader title="Detaljert sammenligning" />
+            <Card>
+              <CardContent className="overflow-x-auto p-0">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="pl-6">Funksjon</TableHead>
+                      <TableHead className="text-center">Kickstart</TableHead>
+                      <TableHead className="text-center text-primary">
+                        Vekst
+                      </TableHead>
+                      <TableHead className="text-center">Komplett</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {comparisonRows.map((row) => (
+                      <TableRow key={row.feature}>
+                        <TableCell className="pl-6">{row.feature}</TableCell>
+                        <TableCell className="text-center">
+                          {renderCell(row.kickstart)}
+                        </TableCell>
+                        <TableCell className="text-center">
+                          {renderCell(row.vekst)}
+                        </TableCell>
+                        <TableCell className="text-center">
+                          {renderCell(row.komplett)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </Container>
+        </Section>
+
+        <Section variant="white">
+          <Container>
+            <SectionHeader
+              eyebrow="FAQ"
+              title="Ofte stilte spørsmål"
+              description="Finner du ikke svaret? Ta gjerne kontakt — vi hjelper deg gjerne."
+            />
+            <div className="mx-auto max-w-2xl">
+              <Accordion type="single" collapsible className="w-full">
+                {faqs.map((faq, i) => (
+                  <AccordionItem key={faq.q} value={`item-${i}`}>
+                    <AccordionTrigger className="text-left font-medium text-brand-navy">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
           </Container>
         </Section>
 
-        {/* CTA */}
-        <section className="py-16 lg:py-20" style={{ backgroundColor: "#2563EB" }}>
-          <Container>
-            <div className="text-center max-w-[42rem] mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Usikker på hvilken pakke?
-              </h2>
-              <p className="text-lg mb-8" style={{ color: "#BFDBFE" }}>
-                Ta kontakt for en gratis og uforpliktende konsultasjon. Vi
-                hjelper deg å finne riktig løsning.
-              </p>
-              <Button
-                href="/kontakt"
-                variant="secondary"
-                size="lg"
-                className="border-white! text-white! hover:bg-white! hover:text-accent!"
-              >
-                Kontakt oss
-              </Button>
-            </div>
-          </Container>
-        </section>
+        <CtaBanner
+          title="Usikker på hvilken pakke?"
+          description="Ta kontakt for en gratis og uforpliktende konsultasjon. Vi hjelper deg å finne riktig løsning."
+          primaryLabel="Kontakt oss"
+          primaryHref="/kontakt"
+        />
       </main>
 
       <Footer />

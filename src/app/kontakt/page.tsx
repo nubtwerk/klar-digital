@@ -1,8 +1,22 @@
-import Container from "../../components/Container";
-import Footer from "../../components/Footer";
-import Navbar from "../../components/Navbar";
-import Section from "../../components/Section";
-import ContactForm from "../../components/ContactForm";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Container from "@/components/Container";
+import Section from "@/components/Section";
+import PageHero from "@/components/PageHero";
+import ContactForm from "@/components/ContactForm";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,145 +25,96 @@ export const metadata: Metadata = {
     "Ta kontakt med Klar Digital for en gratis konsultasjon. Vi svarer innen 24 timer.",
 };
 
+const contactItems = [
+  {
+    icon: Mail,
+    title: "E-post",
+    value: "post@klardigital.no",
+    href: "mailto:post@klardigital.no",
+  },
+  {
+    icon: Phone,
+    title: "Telefon",
+    value: "+47 000 00 000",
+    href: "tel:+4700000000",
+  },
+  {
+    icon: MapPin,
+    title: "Adresse",
+    value: "Oslo, Norge",
+  },
+  {
+    icon: Clock,
+    title: "Åpningstider",
+    value: "Mandag–Fredag: 09:00–17:00",
+  },
+];
+
 export default function KontaktPage() {
   return (
     <>
       <Navbar />
 
-      <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section
-          className="py-16 lg:py-24"
-          style={{ backgroundColor: "#0F2B46" }}
-        >
-          <Container>
-            <div className="text-center max-w-[48rem] mx-auto">
-              <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                Kontakt oss
-              </h1>
-              <p className="text-lg leading-relaxed" style={{ color: "#94A3B8" }}>
-                Vi hører gjerne fra deg. Send oss en melding, så tar vi kontakt
-                innen 24 timer.
-              </p>
-            </div>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1">
+        <PageHero
+          title="Kontakt oss"
+          description="Vi hører gjerne fra deg. Send oss en melding, så tar vi kontakt innen 24 timer."
+        />
 
         <Section variant="white">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* Contact form */}
+            <div className="grid gap-12 lg:grid-cols-2">
               <div>
-                <h2
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: "#0F2B46" }}
-                >
+                <h2 className="mb-6 text-2xl font-bold text-brand-navy">
                   Send oss en melding
                 </h2>
                 <ContactForm />
               </div>
 
-              {/* Contact info + map placeholder */}
-              <div>
-                <h2
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: "#0F2B46" }}
-                >
+              <div className="space-y-6">
+                <h2 className="text-2xl font-bold text-brand-navy">
                   Kontaktinformasjon
                 </h2>
 
-                <div className="space-y-6">
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4E7}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        E-post
-                      </h3>
-                      <a
-                        href="mailto:post@klardigital.no"
-                        className="text-sm underline"
-                        style={{ color: "#2563EB" }}
-                      >
-                        post@klardigital.no
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4DE}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Telefon
-                      </h3>
-                      <a
-                        href="tel:+4700000000"
-                        className="text-sm underline"
-                        style={{ color: "#2563EB" }}
-                      >
-                        +47 000 00 000
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F4CD}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Adresse
-                      </h3>
-                      <p className="text-sm" style={{ color: "#64748B" }}>
-                        Oslo, Norge
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl mt-0.5" aria-hidden="true">
-                      {"\u{1F553}"}
-                    </span>
-                    <div>
-                      <h3
-                        className="text-sm font-semibold mb-1"
-                        style={{ color: "#0F2B46" }}
-                      >
-                        Åpningstider
-                      </h3>
-                      <p className="text-sm" style={{ color: "#64748B" }}>
-                        Mandag–Fredag: 09:00–17:00
-                      </p>
-                    </div>
-                  </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                  {contactItems.map((item) => (
+                    <Card key={item.title}>
+                      <CardHeader className="flex flex-row items-start gap-3 space-y-0 pb-2">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent">
+                          <item.icon className="size-4 text-primary" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-sm font-semibold text-brand-navy">
+                            {item.title}
+                          </CardTitle>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              className="text-sm text-primary hover:underline"
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            <CardDescription>{item.value}</CardDescription>
+                          )}
+                        </div>
+                      </CardHeader>
+                    </Card>
+                  ))}
                 </div>
 
-                {/* Map placeholder */}
-                <div
-                  className="mt-8 rounded-lg overflow-hidden border"
-                  style={{ borderColor: "#E2E8F0" }}
-                >
-                  <div
-                    className="h-64 flex items-center justify-center"
-                    style={{ backgroundColor: "#F1F5F9" }}
-                  >
-                    <p className="text-sm" style={{ color: "#64748B" }}>
+                <Card className="overflow-hidden">
+                  <div className="flex h-56 items-center justify-center bg-muted">
+                    <p className="text-sm text-muted-foreground">
                       Kart kommer snart
                     </p>
                   </div>
-                </div>
+                  <CardContent className="pt-4">
+                    <p className="text-sm text-muted-foreground">
+                      Vi holder til i Oslo og jobber med kunder over hele Norge.
+                    </p>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </Container>
