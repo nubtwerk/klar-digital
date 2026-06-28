@@ -16,7 +16,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { label: "Hjem", href: "/" },
   { label: "Tjenester", href: "/tjenester" },
   { label: "Om oss", href: "/om-oss" },
   { label: "Portfolio", href: "/portfolio" },
@@ -27,15 +26,15 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
       <Container>
         <nav
-          className="flex h-16 items-center justify-between"
+          className="flex h-16 items-center justify-between lg:h-[4.5rem]"
           aria-label="Hovednavigasjon"
         >
           <Logo />
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => {
               const active = pathname === link.href;
               return (
@@ -43,10 +42,10 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-primary",
+                      "text-sm font-medium transition-colors",
                       active
-                        ? "text-primary"
-                        : "text-foreground/80"
+                        ? "text-brand-navy"
+                        : "text-muted-foreground hover:text-brand-navy"
                     )}
                     aria-current={active ? "page" : undefined}
                   >
@@ -58,8 +57,8 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden lg:block">
-            <Button asChild size="lg" className="min-h-11 px-6">
-              <Link href="/kontakt">Kom i gang</Link>
+            <Button asChild className="min-h-11 px-6">
+              <Link href="/kontakt">Book samtale</Link>
             </Button>
           </div>
 
@@ -88,10 +87,11 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-muted",
-                        active ? "bg-accent text-accent-foreground" : "text-foreground"
+                        "rounded-md px-3 py-3 text-base font-medium",
+                        active
+                          ? "bg-muted text-brand-navy"
+                          : "text-foreground hover:bg-muted"
                       )}
-                      aria-current={active ? "page" : undefined}
                     >
                       {link.label}
                     </Link>
@@ -99,8 +99,8 @@ export default function Navbar() {
                 })}
               </nav>
               <div className="mt-8">
-                <Button asChild size="lg" className="w-full min-h-11">
-                  <Link href="/kontakt">Kom i gang</Link>
+                <Button asChild className="min-h-11 w-full">
+                  <Link href="/kontakt">Book samtale</Link>
                 </Button>
               </div>
             </SheetContent>

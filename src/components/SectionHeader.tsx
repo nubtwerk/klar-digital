@@ -12,27 +12,21 @@ export default function SectionHeader({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-12 max-w-2xl",
+        "mb-10 max-w-2xl",
         align === "center" && "mx-auto text-center",
         className
       )}
     >
-      {eyebrow && (
-        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="text-balance text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-        {title}
-      </h2>
+      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+      <h2 className="display-lg text-brand-navy">{title}</h2>
       {description && (
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+        <p className="prose-width mt-4 text-lg leading-relaxed text-muted-foreground">
           {description}
         </p>
       )}

@@ -1,49 +1,31 @@
 export default function HeroVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-      <div className="absolute -inset-4 rounded-2xl bg-primary/20 blur-3xl" />
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-brand-navy-light shadow-2xl">
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-          <div className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-red-400/80" />
-            <span className="size-2.5 rounded-full bg-amber-400/80" />
-            <span className="size-2.5 rounded-full bg-emerald-400/80" />
-          </div>
-          <div className="ml-2 flex-1 rounded-md bg-white/5 px-3 py-1 text-xs text-slate-400">
-            klardigital.no
-          </div>
+    <div className="relative aspect-[4/5] w-full max-w-md lg:max-w-none">
+      <div className="absolute inset-0 bg-[linear-gradient(160deg,#1e3a5f_0%,#0f2b46_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,235,0.25),transparent_55%)]" />
+      <div className="relative flex h-full flex-col justify-between p-8 text-white">
+        <div>
+          <p className="eyebrow text-slate-400">Eksempel fra Hansen Bakeri</p>
+          <p className="mt-6 max-w-xs text-2xl font-semibold leading-snug">
+            &ldquo;Profesjonell nettside levert på 6 dager.&rdquo;
+          </p>
         </div>
-        <div className="space-y-4 p-6">
-          <div className="h-8 w-3/4 rounded-md bg-white/10" />
-          <div className="h-4 w-full rounded bg-white/5" />
-          <div className="h-4 w-5/6 rounded bg-white/5" />
-          <div className="mt-6 grid grid-cols-3 gap-3">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-lg border border-white/5 bg-white/5 p-3"
-              >
-                <div className="mb-2 size-6 rounded bg-primary/40" />
-                <div className="h-2 w-full rounded bg-white/10" />
-                <div className="mt-1 h-2 w-2/3 rounded bg-white/5" />
-              </div>
-            ))}
+        <dl className="grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-slate-400">
+              Levering
+            </dt>
+            <dd className="mt-1 text-3xl font-bold tabular-nums">7 d</dd>
           </div>
-          <div className="flex gap-2 pt-2">
-            <div className="h-9 w-28 rounded-lg bg-primary" />
-            <div className="h-9 w-24 rounded-lg border border-white/20" />
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-slate-400">
+              Lighthouse
+            </dt>
+            <dd className="mt-1 text-3xl font-bold tabular-nums text-brand-warm">
+              95+
+            </dd>
           </div>
-        </div>
-      </div>
-
-      <div className="absolute -bottom-4 -left-4 rounded-lg border border-border bg-card px-4 py-3 shadow-lg">
-        <p className="text-xs font-medium text-muted-foreground">Lighthouse</p>
-        <p className="text-2xl font-bold text-brand-success">95+</p>
-      </div>
-
-      <div className="absolute -right-2 -top-2 rounded-lg border border-border bg-card px-4 py-3 shadow-lg">
-        <p className="text-xs font-medium text-muted-foreground">Levering</p>
-        <p className="text-2xl font-bold text-brand-navy">7 dager</p>
+        </dl>
       </div>
     </div>
   );

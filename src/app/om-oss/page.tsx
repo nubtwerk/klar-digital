@@ -1,11 +1,4 @@
 import Link from "next/link";
-import {
-  Check,
-  Sparkles,
-  Lightbulb,
-  Zap,
-  Target,
-} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Container from "@/components/Container";
@@ -14,13 +7,6 @@ import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import CtaBanner from "@/components/CtaBanner";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,47 +17,24 @@ export const metadata: Metadata = {
 
 const values = [
   {
-    icon: Sparkles,
     title: "Enkelhet",
     description:
-      "Vi fjerner det unødvendige. Hvert element på nettsiden din har en jobb å gjøre.",
+      "Hvert element på nettsiden skal ha én jobb. Vi fjerner støy.",
   },
   {
-    icon: Lightbulb,
     title: "Klarhet",
     description:
-      "Tydelig kommunikasjon, ren design og ingen sjargong. Vi snakker ditt språk.",
+      "Direkte kommunikasjon og tydelig struktur — uten sjargong.",
   },
   {
-    icon: Zap,
     title: "Hastighet",
     description:
-      "Rask levering, raske nettsider og raske beslutninger. Vi verdsetter tiden din.",
+      "Rask leveranse og raske nettsider. Tiden din er verdifull.",
   },
   {
-    icon: Target,
     title: "Profesjonalitet",
     description:
-      "Polert og tilgjengelig. Aldri stivt, aldri sløvt. Alltid pålitelig.",
-  },
-];
-
-const reasons = [
-  {
-    title: "Rask levering",
-    desc: "De fleste nettsider er klare på under 7 dager.",
-  },
-  {
-    title: "Faste priser",
-    desc: "Ingen timepriser eller overraskelser. Du vet hva du betaler.",
-  },
-  {
-    title: "Norsk kvalitet",
-    desc: "Designet og utviklet i Norge, for norske bedrifter.",
-  },
-  {
-    title: "Personlig oppfølging",
-    desc: "Du får en fast kontaktperson gjennom hele prosessen.",
+      "Polert og tilgjengelig. Aldri stivt, aldri sløvt.",
   },
 ];
 
@@ -79,38 +42,36 @@ export default function OmOssPage() {
   return (
     <>
       <Navbar />
-
       <main id="main-content" className="flex-1">
         <PageHero
-          title="Om Klar Digital"
-          description="Vi er et norsk digitalbyrå med én klar misjon: hjelpe lokale bedrifter med å lykkes på nett."
+          eyebrow="Om oss"
+          title="Et lite byrå med én klar oppgave"
+          description="Hjelpe norske småbedrifter med en digital tilstedeværelse som faktisk fungerer."
         />
 
         <Section variant="white">
           <Container>
-            <div className="mx-auto max-w-3xl">
-              <SectionHeader
-                title="Vår historie"
-                align="left"
-                className="mb-8"
-              />
-              <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+            <div className="editorial-grid">
+              <div className="lg:col-span-5">
+                <SectionHeader
+                  title="Vår historie"
+                  className="mb-0"
+                />
+              </div>
+              <div className="lg:col-span-7 space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  Klar Digital ble grunnlagt med en enkel observasjon: altfor
-                  mange lokale bedrifter sliter med å få en profesjonell digital
-                  tilstedeværelse. Enten er løsningene for dyre, for
-                  kompliserte, eller tar for lang tid.
+                  Altfor mange lokale bedrifter sliter med nettsider som er for
+                  dyre, for kompliserte eller tar for lang tid. Klar Digital ble
+                  startet for å gjøre det annerledes.
                 </p>
                 <p>
-                  Vi bestemte oss for å gjøre det annerledes. Ved å kombinere
-                  moderne teknologi med skandinavisk designfilosofi leverer vi
-                  nettsider som ser profesjonelle ut, laster raskt og — viktigst
-                  av alt — gir resultater.
+                  Vi kombinerer moderne teknologi med skandinavisk
+                  designdisiplin — og leverer nettsider som ser profesjonelle ut,
+                  laster raskt og gir resultater.
                 </p>
                 <p>
-                  Vår tilnærming er enkel: vi lytter til dine behov, designer en
-                  løsning som passer, og leverer den på rekordtid. Ingen
-                  overraskelser, ingen skjulte kostnader, bare ren verdi.
+                  Ingen overraskelser, ingen skjulte kostnader. Bare tydelig
+                  verdi levert raskt.
                 </p>
               </div>
             </div>
@@ -121,26 +82,21 @@ export default function OmOssPage() {
           <Container>
             <SectionHeader
               eyebrow="Verdier"
-              title="Våre verdier"
-              description="Alt vi gjør er forankret i fire kjerneverdier."
+              title="Dette styrer alt vi bygger"
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-0 border-t border-border md:grid-cols-2">
               {values.map((v) => (
-                <Card key={v.title} className="text-center">
-                  <CardHeader>
-                    <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-full bg-accent">
-                      <v.icon className="size-5 text-primary" />
-                    </div>
-                    <CardTitle className="text-lg text-brand-navy">
-                      {v.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="leading-relaxed">
-                      {v.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                <div
+                  key={v.title}
+                  className="border-b border-border py-8 md:odd:pr-10 md:even:border-l md:even:pl-10"
+                >
+                  <h3 className="text-xl font-semibold text-brand-navy">
+                    {v.title}
+                  </h3>
+                  <p className="prose-width mt-3 text-muted-foreground">
+                    {v.description}
+                  </p>
+                </div>
               ))}
             </div>
           </Container>
@@ -148,49 +104,30 @@ export default function OmOssPage() {
 
         <Section variant="white">
           <Container>
-            <div className="mx-auto max-w-3xl">
-              <SectionHeader title="Hvorfor velge Klar Digital?" />
-              <div className="grid gap-6 sm:grid-cols-2">
-                {reasons.map((item) => (
-                  <div key={item.title} className="flex gap-3">
-                    <Check className="mt-0.5 size-5 shrink-0 text-brand-success" />
-                    <div>
-                      <h3 className="font-semibold text-brand-navy">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+            <div className="editorial-grid items-center">
+              <div className="lg:col-span-7">
+                <SectionHeader
+                  title="Hvorfor velge oss?"
+                  description="Faste priser, norsk kvalitet og én kontaktperson gjennom hele prosessen."
+                  className="mb-0"
+                />
               </div>
-            </div>
-          </Container>
-        </Section>
-
-        <Section variant="gray">
-          <Container>
-            <div className="mx-auto max-w-2xl text-center">
-              <SectionHeader
-                title="Teamet"
-                description="Vi er et lite, dedikert team med stor lidenskap for digital verdiskaping. Mer info kommer snart."
-              />
-              <Button asChild size="lg" className="min-h-11">
-                <Link href="/kontakt">Bli kjent med oss</Link>
-              </Button>
+              <div className="lg:col-span-5 lg:text-right">
+                <Button asChild className="min-h-11">
+                  <Link href="/kontakt">Ta kontakt</Link>
+                </Button>
+              </div>
             </div>
           </Container>
         </Section>
 
         <CtaBanner
           title="La oss snakke sammen"
-          description="Book en gratis konsultasjon og finn ut hvordan vi kan hjelpe din bedrift."
-          primaryLabel="Ta kontakt"
+          description="Book en gratis konsultasjon og finn ut hva som passer din bedrift."
+          primaryLabel="Book samtale"
           primaryHref="/kontakt"
         />
       </main>
-
       <Footer />
     </>
   );

@@ -8,15 +8,6 @@ import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import CtaBanner from "@/components/CtaBanner";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -32,6 +23,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import type { Metadata } from "next";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Tjenester — Klar Digital",
@@ -44,6 +36,7 @@ const packages = [
     id: "kickstart",
     name: "Kickstart",
     price: "4 900 kr",
+    timeline: "5–7 dager",
     description:
       "Perfekt for deg som trenger en enkel, profesjonell nettside raskt.",
     features: [
@@ -52,7 +45,6 @@ const packages = [
       "Grunnleggende SEO-oppsett",
       "Mobilvennlig",
       "SSL-sertifikat",
-      "Leveringstid: 5–7 dager",
     ],
     highlighted: false,
   },
@@ -60,6 +52,7 @@ const packages = [
     id: "vekst",
     name: "Vekst",
     price: "9 900 kr",
+    timeline: "7–10 dager",
     description:
       "For bedrifter som ønsker å vokse og få flere kunder på nett.",
     features: [
@@ -69,7 +62,6 @@ const packages = [
       "Kontaktskjema med e-postvarsling",
       "Ytelsesoptimalisering (95+ Lighthouse)",
       "Google Analytics-integrasjon",
-      "Leveringstid: 7–10 dager",
     ],
     highlighted: true,
   },
@@ -77,6 +69,7 @@ const packages = [
     id: "komplett",
     name: "Komplett",
     price: "19 900 kr",
+    timeline: "10–14 dager",
     description:
       "Den komplette digitale pakken for ambisiøse bedrifter.",
     features: [
@@ -86,7 +79,6 @@ const packages = [
       "Skreddersydde funksjoner",
       "CMS for enkel innholdsredigering",
       "Prioritert support i 3 måneder",
-      "Leveringstid: 10–14 dager",
     ],
     highlighted: false,
   },
@@ -98,47 +90,31 @@ const comparisonRows = [
   { feature: "Grunnleggende SEO", kickstart: true, vekst: true, komplett: true },
   { feature: "Avansert SEO", kickstart: false, vekst: true, komplett: true },
   { feature: "Kontaktskjema", kickstart: false, vekst: true, komplett: true },
-  { feature: "Ytelsesoptimalisering", kickstart: false, vekst: true, komplett: true },
-  { feature: "Google Analytics", kickstart: false, vekst: true, komplett: true },
   { feature: "E-handel / booking", kickstart: false, vekst: false, komplett: true },
   { feature: "CMS", kickstart: false, vekst: false, komplett: true },
-  { feature: "Skreddersydde funksjoner", kickstart: false, vekst: false, komplett: true },
-  { feature: "Prioritert support", kickstart: false, vekst: false, komplett: true },
 ];
 
 const faqs = [
   {
-    q: "Hvor lang tid tar det å få nettsiden ferdig?",
-    a: "De fleste nettsider leveres på 5–14 dager avhengig av pakke. Kickstart tar typisk 5–7 dager, Vekst 7–10 dager, og Komplett 10–14 dager.",
+    q: "Hvor lang tid tar det?",
+    a: "Kickstart 5–7 dager, Vekst 7–10 dager, Komplett 10–14 dager — avhengig av innhold og tilbakemeldinger.",
   },
   {
-    q: "Hva trenger dere fra meg for å komme i gang?",
-    a: "Vi trenger logo (eller godkjenning til tekstlogo), eventuelle bilder, en kort beskrivelse av bedriften og hvilken pakke du ønsker. Resten tar vi oss av.",
+    q: "Hva trenger dere fra meg?",
+    a: "Logo, kort bedriftsbeskrivelse, eventuelle bilder og hvilken pakke du ønsker. Resten tar vi oss av.",
   },
   {
-    q: "Kan jeg oppdatere nettsiden selv etterpå?",
-    a: "Ja. Med Komplett-pakken får du CMS for enkel redigering. For Kickstart og Vekst kan vi hjelpe med oppdateringer mot en liten timepris.",
-  },
-  {
-    q: "Er det skjulte kostnader?",
-    a: "Nei. Prisene våre er faste og inkluderer design, utvikling og grunnleggende oppsett. Hosting og domene er separate, men vi hjelper deg å sette det opp.",
-  },
-  {
-    q: "Hva skjer etter lansering?",
-    a: "Du får en opplæring i hvordan nettsiden fungerer, og vi tilbyr vedlikeholdsavtaler for løpende support og oppdateringer.",
+    q: "Er prisen fast?",
+    a: "Ja. Pakkeprisene inkluderer design, utvikling og grunnleggende oppsett. Hosting og domene avtales separat.",
   },
 ];
 
 function renderCell(value: boolean | string) {
-  if (typeof value === "string") {
-    return <span className="text-sm font-medium">{value}</span>;
-  }
+  if (typeof value === "string") return value;
   return value ? (
-    <Check className="mx-auto size-5 text-brand-success" aria-label="Inkludert" />
+    <Check className="size-4 text-brand-success" aria-label="Inkludert" />
   ) : (
-    <span className="text-muted-foreground/40" aria-label="Ikke inkludert">
-      —
-    </span>
+    <span className="text-muted-foreground">—</span>
   );
 }
 
@@ -146,57 +122,59 @@ export default function TjenesterPage() {
   return (
     <>
       <Navbar />
-
       <main id="main-content" className="flex-1">
         <PageHero
-          title="Våre tjenester"
-          description="Vi tilbyr tre pakker tilpasset ulike behov og budsjetter. Alle inkluderer personlig oppfølging og norsk kvalitet."
+          eyebrow="Tjenester"
+          title="Tre pakker. Én tydelig leveranse."
+          description="Velg nivået som matcher ambisjon og budsjett — uten unødvendig kompleksitet."
         />
 
-        <Section variant="white" className="!pt-0">
+        <Section variant="white" className="!pt-12">
           <Container>
-            <div className="grid gap-8 md:grid-cols-3 lg:-mt-16">
+            <div className="space-y-0">
               {packages.map((pkg) => (
-                <Card
+                <article
                   key={pkg.id}
                   id={pkg.id}
-                  className={
-                    pkg.highlighted
-                      ? "relative border-2 border-primary shadow-lg shadow-primary/10"
-                      : ""
-                  }
-                >
-                  {pkg.highlighted && (
-                    <Badge className="absolute -top-3 left-6">Mest populær</Badge>
+                  className={cn(
+                    "grid gap-8 border-t border-border py-12 lg:grid-cols-12",
+                    pkg.highlighted && "bg-accent/20 px-6 lg:px-8"
                   )}
-                  <CardHeader>
-                    <CardTitle className="text-2xl font-bold text-brand-navy">
+                >
+                  <div className="lg:col-span-4">
+                    <p className="eyebrow">Pakke</p>
+                    <h2 className="mt-2 text-3xl font-bold text-brand-navy">
                       {pkg.name}
-                    </CardTitle>
-                    <p className="text-3xl font-bold text-primary">{pkg.price}</p>
-                    <CardDescription>{pkg.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3">
+                    </h2>
+                    <p className="mt-2 text-3xl font-bold tabular-nums text-primary">
+                      {pkg.price}
+                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Levering: {pkg.timeline}
+                    </p>
+                  </div>
+                  <div className="lg:col-span-5">
+                    <p className="text-base leading-relaxed text-muted-foreground">
+                      {pkg.description}
+                    </p>
+                    <ul className="mt-6 space-y-2">
                       {pkg.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-sm">
+                        <li
+                          key={f}
+                          className="flex items-start gap-2 text-sm text-brand-navy"
+                        >
                           <Check className="mt-0.5 size-4 shrink-0 text-brand-success" />
                           {f}
                         </li>
                       ))}
                     </ul>
-                  </CardContent>
-                  <CardFooter>
-                    <Button
-                      asChild
-                      size="lg"
-                      variant={pkg.highlighted ? "default" : "outline"}
-                      className="min-h-11 w-full"
-                    >
+                  </div>
+                  <div className="flex items-end lg:col-span-3 lg:justify-end">
+                    <Button asChild className="min-h-11 w-full lg:w-auto">
                       <Link href="/kontakt">Velg {pkg.name}</Link>
                     </Button>
-                  </CardFooter>
-                </Card>
+                  </div>
+                </article>
               ))}
             </div>
           </Container>
@@ -204,74 +182,59 @@ export default function TjenesterPage() {
 
         <Section variant="gray">
           <Container>
-            <SectionHeader title="Detaljert sammenligning" />
-            <Card>
-              <CardContent className="overflow-x-auto p-0">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="pl-6">Funksjon</TableHead>
-                      <TableHead className="text-center">Kickstart</TableHead>
-                      <TableHead className="text-center text-primary">
-                        Vekst
-                      </TableHead>
-                      <TableHead className="text-center">Komplett</TableHead>
+            <SectionHeader title="Sammenligning" />
+            <div className="overflow-x-auto border border-border bg-card">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="pl-6">Funksjon</TableHead>
+                    <TableHead>Kickstart</TableHead>
+                    <TableHead className="text-primary">Vekst</TableHead>
+                    <TableHead>Komplett</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {comparisonRows.map((row) => (
+                    <TableRow key={row.feature}>
+                      <TableCell className="pl-6 font-medium">
+                        {row.feature}
+                      </TableCell>
+                      <TableCell>{renderCell(row.kickstart)}</TableCell>
+                      <TableCell>{renderCell(row.vekst)}</TableCell>
+                      <TableCell>{renderCell(row.komplett)}</TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {comparisonRows.map((row) => (
-                      <TableRow key={row.feature}>
-                        <TableCell className="pl-6">{row.feature}</TableCell>
-                        <TableCell className="text-center">
-                          {renderCell(row.kickstart)}
-                        </TableCell>
-                        <TableCell className="text-center">
-                          {renderCell(row.vekst)}
-                        </TableCell>
-                        <TableCell className="text-center">
-                          {renderCell(row.komplett)}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </Container>
         </Section>
 
         <Section variant="white">
           <Container>
-            <SectionHeader
-              eyebrow="FAQ"
-              title="Ofte stilte spørsmål"
-              description="Finner du ikke svaret? Ta gjerne kontakt — vi hjelper deg gjerne."
-            />
-            <div className="mx-auto max-w-2xl">
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((faq, i) => (
-                  <AccordionItem key={faq.q} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left font-medium text-brand-navy">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground">
-                      {faq.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
+            <SectionHeader eyebrow="FAQ" title="Vanlige spørsmål" />
+            <Accordion type="single" collapsible className="max-w-2xl">
+              {faqs.map((faq, i) => (
+                <AccordionItem key={faq.q} value={`item-${i}`}>
+                  <AccordionTrigger className="text-left font-medium text-brand-navy">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </Container>
         </Section>
 
         <CtaBanner
-          title="Usikker på hvilken pakke?"
-          description="Ta kontakt for en gratis og uforpliktende konsultasjon. Vi hjelper deg å finne riktig løsning."
-          primaryLabel="Kontakt oss"
+          title="Usikker på pakke?"
+          description="Vi anbefaler riktig nivå basert på mål, innhold og tidslinje."
+          primaryLabel="Book samtale"
           primaryHref="/kontakt"
         />
       </main>
-
       <Footer />
     </>
   );
